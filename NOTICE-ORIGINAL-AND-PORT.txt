@@ -1,0 +1,17 @@
+Resource Exchange for Create (Unofficial NeoForge Port), 0.1.9-alpha.1
+Original project: Create: Amazing Trading, by Robocraft999 and contributors (MIT).
+Canonical original source: https://github.com/Robocraft999/TraidingNetwork
+Pinned original source revision: 4406192e6da2100e917f03aee56b3b0d4dff9a15.
+Original release: Forge 1.20.1, 0.1.9. This independent port is not an official
+release, update, or endorsement by the original author or by the Create project.
+
+The preserved MIT-family source notices are historical provenance as retained by
+this port. Original upstream textures, UI art, and audio were not copied.
+The accompanying assets implement the new port, not third-party cosmetics.
+No Minecraft, NeoForge, Create or QA fixture binary is included in this package.
+
+Exact tested environment: Minecraft 1.21.1, NeoForge 21.1.268, Create 6.0.10.
+Test scope: one isolated integrated client; native hopper, owner/absent-owner
+stock behavior, genuine reopen, and normal negotiated-client buyback.
+Not claimed: dedicated or two-client compatibility, full legacy price mapping,
+legacy-world migration, external datapacks, KubeJS integration, or older versions.

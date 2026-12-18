@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "amazingtradingneo:block/shop"
+    },
+    "facing=east": {
+      "model": "amazingtradingneo:block/shop",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "amazingtradingneo:block/shop",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "amazingtradingneo:block/shop",
+      "y": 270
+    }
+  }
+}

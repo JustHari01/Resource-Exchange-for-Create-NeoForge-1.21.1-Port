@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "amazingtradingneo:block/create_shredder"
+    },
+    "facing=east": {
+      "model": "amazingtradingneo:block/create_shredder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "amazingtradingneo:block/create_shredder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "amazingtradingneo:block/create_shredder",
+      "y": 270
+    }
+  }
+}

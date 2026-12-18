@@ -1,0 +1,6 @@
+.gradle/
+build/
+.verified-create-deps/
+run/
+.idea/
+*.iml

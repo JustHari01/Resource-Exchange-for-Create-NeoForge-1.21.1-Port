@@ -1,0 +1,57 @@
+import java.security.MessageDigest
+import java.util.HexFormat
+
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.150'
+}
+
+group = 'dev.hariporter'
+version = '0.1.9-alpha.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge { version = '21.1.268' }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.register('ledgerCheck', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.hariporter.amazingtrading.ledger.TradeLedgerTest'
+}
+tasks.register('marketCheck', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.hariporter.amazingtrading.ledger.TradeMarketBookTest'
+}
+tasks.register('priceGraphCheck', JavaExec) {
+    group = 'verification'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.hariporter.amazingtrading.valuation.RecipePriceGraphTest'
+}
+tasks.named('check') { dependsOn tasks.named('ledgerCheck'), tasks.named('marketCheck'), tasks.named('priceGraphCheck') }
+
+sourceSets.main.java.srcDir 'integration/create-6'
+sourceSets.main.resources.srcDir 'integration/resources'
+def pins = [
+    'create-1.21.1-6.0.10.jar': '11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b',
+    'ponder-neoforge-1.0.82+mc1.21.1.jar': 'd335337031fcef2b2d87f5d2d54b1dfecd024851c9d9892dd52060172186b2fc98703e8bd20df5c18dadb2b634a74578302b618d104b817279f50c6ae2575546',
+    'flywheel-neoforge-api-1.21.1-1.0.6.jar': '6b46d3cafe53977d81756927bbba0d2df01849ac817d31112963998df493ba213974067c25b2576b22effd9724485e024597bc587a84404e78dab41914079550',
+    'Registrate-MC1.21-1.3.0+67.jar': 'f6916f59065297b86684f67a573b3fabff07034ec5f1ea260f211423f9e0c5f370bc25a67b52b6cfe0ba4698ddc4ab569e7e4c9533e1e71f7189b38892e348bb'
+]
+def verified = pins.collect { name, sha ->
+    def artifact = file(".verified-create-deps/" + name)
+    if (!artifact.isFile()) throw new GradleException("Run python fetch-dependencies.py first")
+    if (HexFormat.of().formatHex(MessageDigest.getInstance('SHA-512').digest(artifact.bytes)) != sha)
+        throw new GradleException("Checksum mismatch: " + name)
+    artifact
+}
+dependencies { compileOnly files(verified) }
+tasks.withType(AbstractArchiveTask).configureEach { preserveFileTimestamps=false; reproducibleFileOrder=true }
+tasks.named('jar') {
+    archiveFileName='resource-exchange-for-create-neoforge-1.21.1-0.1.9-alpha.1.jar'
+    from('LICENSE-AMAZINGTRADING.txt', 'NOTICE-ORIGINAL-AND-PORT.txt')
+    from('ingested-source-notices') { into 'ingested-source-notices' }
+    manifest { attributes('Implementation-Title':'Resource Exchange for Create','Implementation-Version':'0.1.9-alpha.1') }
+}
